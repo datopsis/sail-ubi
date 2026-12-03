@@ -102,6 +102,12 @@ jobs:
       - name: SBOM and blocking Trivy and Grype scans
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: bash scripts/scan.sh
+      - name: Audit shipped Sail Rust crates against pinned RustSec DB
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python scripts/rustsec.py scan "$ARCHITECTURE"
+      - name: Block every shipped RustSec advisory with a patched version
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python scripts/rustsec.py gate "$ARCHITECTURE"
       - name: Retain complete evidence including unfixed vulnerabilities
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

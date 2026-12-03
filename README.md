@@ -152,3 +152,7 @@ this PR changes no GitHub settings.
 
 Repository and Sail code are Apache-2.0. UBI/RPMs and bundled dependencies retain
 their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The native CI jobs also enforce the [shipped Sail RustSec policy](docs/RUSTSEC.md):
+every shipped advisory with a patched version blocks, including advisories without
+CVE aliases. No-patch and build-only/unselected findings remain visible.

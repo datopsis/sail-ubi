@@ -1,0 +1,17 @@
+{
+  "version": "0.23.0",
+  "database_commit": "95ffa3a6ea9f8b8b614bc6c85eff2937f9cc758b",
+  "resolver_toolchain": "1.98.1",
+  "archives": {
+    "amd64": {
+      "url": "https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.23.0/cargo-audit-x86_64-unknown-linux-gnu-v0.23.0.tgz",
+      "sha256": "b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59",
+      "size": 6407948
+    },
+    "arm64": {
+      "url": "https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.23.0/cargo-audit-aarch64-unknown-linux-gnu-v0.23.0.tgz",
+      "sha256": "00eff3158429b9629abe8748e971f29f99ee53d4cff54a25072cbb15167bdda8",
+      "size": 5867831
+    }
+  }
+}

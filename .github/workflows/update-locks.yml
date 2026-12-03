@@ -38,6 +38,7 @@ jobs:
           /usr/bin/python3 scripts/resolve-rpms.py
           python scripts/render-lock.py
           python scripts/update-tools.py
+          python scripts/update-rustsec.py
           bash scripts/update-python-locks.sh
           python scripts/fetch.py --arch amd64
           python scripts/fetch.py --arch arm64

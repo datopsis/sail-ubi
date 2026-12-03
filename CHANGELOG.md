@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Add an independent, blocking shipped Sail RustSec gate to both native image jobs
+  under owner policy 2026-11-27, with pinned prebuilt cargo-audit, pinned DB,
+  explicit inventory provenance and full/report-only findings.
+- Retry pinned artifact downloads on transient failures, verifying SHA-256/size
+  before admission; retain all existing image/security gates.
+
 - Qualify Sail 0.7.3 behind the approved loopback NGINX TLS proxy on native amd64
   and arm64, including custom-root REST/S3, real queries, certificate negatives,
   static SigV4 and unchanged hardening/publisher/vulnerability gates.

@@ -5,13 +5,13 @@ import hashlib
 import json
 import subprocess
 import urllib.request
+from download import read_url
 from pathlib import Path
 
 
 def get(url, accept=None):
     request = urllib.request.Request(url, headers={'Accept': accept} if accept else {})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return response.read()
+    return read_url(request)
 
 
 def artifact(url):

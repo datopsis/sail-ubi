@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Refresh the signed UBI RPM closure and verification manifests for amd64 and
+  arm64, including glibc and openssl-libs security updates.
+
 - Qualify Sail 0.7.3 behind the approved loopback NGINX TLS proxy on native amd64
   and arm64, including custom-root REST/S3, real queries, certificate negatives,
   static SigV4 and unchanged hardening/publisher/vulnerability gates.

@@ -1,7 +1,8 @@
 # Proposal: Iceberg REST vended credentials in Sail
 
-**Owner review only; not submitted upstream.** Researched 2026-12-20. The
-coordinator drafts; the owner decides whether and where to post personally.
+Owner decision 2026-12-20: not posted. When a Sail release containing #3210 ships, upgrade sail-ubi and run the protected-table tests; post this follow-up only if testing finds a real gap.
+
+Researched 2026-12-20. The coordinator drafts; only the owner posts personally.
 No Sail changes, engine upgrade, runtime qualification or architecture change
 are included. Our pin remains Sail 0.7.3.
 

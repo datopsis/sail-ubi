@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Refresh the signed UBI RPM closure and verification manifests on amd64 and
+  arm64 for expat 2.5.0-9.el9_9.11 and glibc 2.34-290.el9_9.3.
+
 - Refresh the signed UBI RPM closure and verification manifests for amd64 and
   arm64, including glibc and openssl-libs security updates.
 

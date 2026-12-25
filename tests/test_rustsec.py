@@ -4,6 +4,7 @@ from pathlib import Path
 import struct
 import unittest
 import sys
+import tempfile
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,7 +66,8 @@ class PolicyTests(unittest.TestCase):
 
     def test_build_only_and_unselected_report_even_if_fixable(self):
         for name in ('build-script', 'unselected-feature'):
-            rows = rustsec.classify(report(finding(['>=2.0'], name=name)), self.selected)
+            rows = rustsec.classify(report(finding(['>=2.0'], name=name)), self.selected,
+                                    locked=[dict(self.selected[0], name=name)])
             self.assertEqual(rows[0]['decision'], 'REPORT')
             self.assertFalse(rows[0]['shipped'])
 
@@ -77,6 +79,47 @@ class PolicyTests(unittest.TestCase):
         del row['versions']
         with self.assertRaises(KeyError):
             rustsec.classify(report(row), self.selected)
+
+    def test_verified_upstream_only_reports_and_wrong_identity_blocks(self):
+        for kind in (None, 'unsound', 'unmaintained'):
+            full = report(finding(['>=2'], informational=kind), warning=bool(kind))
+            row, = rustsec.classify(full, self.selected, upstream=self.selected)
+            self.assertEqual(row['decision'], 'REPORT')
+            self.assertTrue(row['upstream_only'])
+            row, = rustsec.classify(full, self.selected)
+            self.assertEqual(row['decision'], 'BLOCK')
+        with self.assertRaises(ValueError):
+            rustsec.classify(full, self.selected, upstream=[dict(self.selected[0], version='2')])
+
+    def test_unknown_identity_blocks_even_without_patch(self):
+        for patched in ([], ['>=2']):
+            row, = rustsec.classify(report(finding(patched, name='unknown')), self.selected)
+            self.assertEqual(row['decision'], 'BLOCK')
+            self.assertIn('unclassifiable', row['reason'])
+
+    def test_both_arch_report_and_badge_drift(self):
+        rows = rustsec.classify(report(finding(['>=2'])), self.selected, upstream=self.selected)
+        base = dict(upstream_commit='a' * 40, cargo_lock_sha256='b' * 64,
+                    database_commit='c' * 40, inventory_method='verified test', findings=rows)
+        summaries = [dict(base, architecture=arch) for arch in ('amd64', 'arm64')]
+        with tempfile.TemporaryDirectory() as temp:
+            report_path, readme = Path(temp) / 'report.md', Path(temp) / 'README.md'
+            report_path.write_text(rustsec.render_report(summaries))
+            readme.write_text(rustsec.badge(1))
+            for summary in summaries:
+                rustsec.check_committed_report(summary, report_path, readme)
+            readme.write_text(rustsec.badge(0))
+            with self.assertRaises(ValueError):
+                rustsec.check_committed_report(summaries[0], report_path, readme)
+            readme.write_text(rustsec.badge(1) + rustsec.badge(0))
+            with self.assertRaises(ValueError):
+                rustsec.check_committed_report(summaries[0], report_path, readme)
+            readme.write_text(rustsec.badge(1))
+            report_path.write_text(report_path.read_text().replace('>=2', '>=3'))
+            with self.assertRaises(ValueError):
+                rustsec.check_committed_report(summaries[0], report_path, readme)
+            with self.assertRaises(ValueError):
+                rustsec.render_report([summaries[0]])
 
 
 class InventoryTests(unittest.TestCase):

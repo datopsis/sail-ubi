@@ -1,12 +1,17 @@
 # Shipped Sail RustSec gate
 
-Owner policy: 2026-11-27. The native amd64 and arm64 image jobs audit the Rust
-extension installed in the final image, independently of Trivy and Grype. Any
-shipped advisory with a nonempty `versions.patched` list blocks, including
-informational/unsound/unmaintained advisories and advisories without CVE aliases.
-Severity does not affect this decision. No-patch advisories are reported and
-tracked in one repository issue. Build-only, proc-macro and unselected crates are
-reported regardless of patch availability. There are no advisory exceptions.
+Owner policy: 2026-12-14. Our-fixable shipped advisories with patched versions
+block, regardless of severity/type. Only identities from the hash-verified,
+unmodified pinned upstream release lock qualify as upstream-only. CI verifies the
+installed wheel bytes and exact lock before granting that classification. Unknown
+inventory, provenance, malformed findings or audit disagreement fail closed.
+Upstream-only fixable findings are reported in [RUSTSEC-UPSTREAM.md](RUSTSEC-UPSTREAM.md)
+and [tracking issue #9](https://github.com/datopsis/sail-ubi/issues/9).
+Both native gates compare their complete generated report section and the README
+badge (unique advisory IDs across both architectures); drift fails CI.
+No-patch advisories remain report-only under 2026-11-27. Build-only/proc-macro and
+unselected crates remain reported. Crates we choose and OS/RPM packages retain
+blocking gates; there are no advisory exemptions.
 
 ## Inventory
 
@@ -62,11 +67,10 @@ Mocked-network unit tests exercise retries, exhaustion and digest/size failure.
 
 ## Tracking and limits
 
-One repository RustSec issue records all no-patch advisories across both arches,
+One repository RustSec issue records upstream-only and no-patch advisories across both arches,
 including build-only/unselected scope. When refreshing the DB or Sail release,
 update that issue with changes, newly patched ranges and RustSec remediation or
-replacement guidance. This PR opens the initial issue after native evidence is
-available. Issue maintenance is manual; no new issue-write permissions or
+replacement guidance. Issue #9 is reused after reviewing both native CI artifacts. Issue maintenance is manual; no new issue-write permissions or
 scheduled notification behavior is introduced.
 
 RustSec covers the inventoried Rust crates, not vulnerabilities in vendored C,

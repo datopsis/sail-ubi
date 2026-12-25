@@ -105,7 +105,7 @@ jobs:
       - name: Audit shipped Sail Rust crates against pinned RustSec DB
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: python scripts/rustsec.py scan "$ARCHITECTURE"
-      - name: Block every shipped RustSec advisory with a patched version
+      - name: Block our-fixable RustSec advisories and upstream report drift
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: python scripts/rustsec.py gate "$ARCHITECTURE"
       - name: Retain complete evidence including unfixed vulnerabilities

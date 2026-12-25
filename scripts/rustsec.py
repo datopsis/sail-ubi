@@ -408,9 +408,21 @@ def scan(architecture, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('scan', 'gate'))
-    parser.add_argument('architecture', choices=('amd64', 'arm64'))
+    parser.add_argument('mode', choices=('scan', 'gate', 'render'))
+    parser.add_argument('architecture', nargs='?', choices=('amd64', 'arm64'))
+    parser.add_argument('--reports', type=Path, help='Downloaded native CI artifact directory (render only)')
     args = parser.parse_args()
+    if args.mode == 'render':
+        if args.architecture or args.reports is None:
+            parser.error('render requires --reports and no architecture')
+        summaries = [json.loads(p.read_text()) for p in args.reports.glob('*/rustsec/summary.json')]
+        report = render_report(summaries)
+        (ROOT / 'docs/RUSTSEC-UPSTREAM.md').write_text(report, encoding='utf-8')
+        count = len({r['id'] for s in summaries for r in upstream_rows(s)})
+        print(badge(count))
+        return 0
+    if args.architecture is None or args.reports is not None:
+        parser.error('scan/gate require an architecture and no --reports')
     output = ROOT / 'evidence' / 'rustsec'
     if args.mode == 'scan':
         scan(args.architecture, output)

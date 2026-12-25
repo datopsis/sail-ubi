@@ -70,10 +70,23 @@ Mocked-network unit tests exercise retries, exhaustion and digest/size failure.
 One repository RustSec issue records upstream-only and no-patch advisories across both arches,
 including build-only/unselected scope. When refreshing the DB or Sail release,
 update that issue with changes, newly patched ranges and RustSec remediation or
-replacement guidance. Issue #9 is reused after reviewing both native CI artifacts. Issue maintenance is manual; no new issue-write permissions or
+replacement guidance. Issue #9 is reused after reviewing both native CI artifacts.
+Issue maintenance is manual; no new issue-write permissions or
 scheduled notification behavior is introduced.
 
 RustSec covers the inventoried Rust crates, not vulnerabilities in vendored C,
 Python or OS packages. The existing independent image scanners remain required.
 No local image build, artifact acquisition, scanner run or architecture/runtime
 test is used for validation: these run in the existing native Actions jobs.
+
+To refresh the report, download one complete native CI run with `gh run download
+RUN_ID --dir /tmp/sail-evidence`, then run
+`python scripts/rustsec.py render --reports /tmp/sail-evidence`. This requires
+exactly one amd64 and one arm64 summary, renders both sections and prints the
+README badge to commit. Review the raw full/shipped audits, source/lock hashes,
+inventory method and decisions in both artifacts; update issue #9 with any changes.
+The report count is the union of fixable upstream advisory IDs across both arches.
+The current report was generated from [CI run 51710434264](https://github.com/datopsis/sail-ubi/actions/runs/51710434264),
+whose native RustSec collection succeeded; its gate correctly rejected the missing
+initial committed report. Native inventory remains source-derived, not an
+independently attested composition of the binary.

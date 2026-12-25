@@ -7,6 +7,11 @@
   explicit inventory provenance and full/report-only findings.
 - Retry pinned artifact downloads on transient failures, verifying SHA-256/size
   before admission; retain all existing image/security gates.
+- Refresh the signed UBI RPM closure and verification manifests on amd64 and
+  arm64 for expat 2.5.0-9.el9_9.11 and glibc 2.34-290.el9_9.3.
+
+- Refresh the signed UBI RPM closure and verification manifests for amd64 and
+  arm64, including glibc and openssl-libs security updates.
 
 - Qualify Sail 0.7.3 behind the approved loopback NGINX TLS proxy on native amd64
   and arm64, including custom-root REST/S3, real queries, certificate negatives,

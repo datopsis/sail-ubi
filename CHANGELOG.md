@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Add an independent, blocking shipped Sail RustSec gate to both native image jobs
+  under owner policy 2026-12-14: our-fixable and unclassifiable findings block;
+  verified upstream-only crates are reported with a drift-checked report/badge
+  and tracking issue #9. Retain 2026-11-27 no-patch reporting, pinned prebuilt
+  cargo-audit/DB, inventory provenance and complete findings.
+- Refresh the signed SQLite RPM pins to 3.34.1-13.el9_9 on both architectures
+  from the existing CI lock proposal, fixing the scanner admission blockers.
+- Retry pinned artifact downloads on transient failures, verifying SHA-256/size
+  before admission; retain all existing image/security gates.
 - Refresh the signed UBI RPM closure and verification manifests on amd64 and
   arm64 for expat 2.5.0-9.el9_9.11 and glibc 2.34-290.el9_9.3.
 

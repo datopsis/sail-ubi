@@ -67,3 +67,19 @@ Planned remediation targets after a supported release: fixed Critical/CISA KEV
 within 7 days, High within 14 days, other fixes within 30 days. These targets do
 not bypass gates or constitute a support commitment for this development image.
 There is no FIPS validation, STIG certification or broad platform-support claim.
+
+## Shipped Rust dependency policy (2026-12-14)
+
+Both native image jobs enforce a separate [RustSec gate](docs/RUSTSEC.md) on the
+shipped Sail Rust extension. Our-fixable advisories with patched versions block,
+regardless of severity, advisory type or CVE alias. Only dependencies fixed by the
+hash-verified, unmodified upstream release lock qualify as upstream-only. Those
+findings are reported in [the upstream report](docs/RUSTSEC-UPSTREAM.md), the README
+badge and [issue #9](https://github.com/datopsis/sail-ubi/issues/9); report/badge
+drift blocks CI on each architecture. Unclassifiable findings block. No-patch
+advisories retain the 2026-11-27 report-only policy; build-only/unselected
+upstream dependencies remain report-only. OS/RPM and crates we choose retain
+blocking gates. Neither Trivy nor Grype substitutes for this check.
+Cargo-audit is a checksum/size-pinned prebuilt binary and the DB is pinned to a
+Git commit refreshed through reviewed PRs. Missing/inconsistent evidence fails
+closed. Inventory method and exact findings are retained per architecture.

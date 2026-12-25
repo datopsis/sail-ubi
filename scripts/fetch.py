@@ -4,9 +4,9 @@ import argparse
 import json
 import subprocess
 import tempfile
-import urllib.request
 
 from locklib import ROOT, inputs, read_lock, verify, verify_bundle
+from download import download
 from pypi_attestations import Attestation, Distribution
 from sigstore.verify.policy import Identity
 
@@ -55,8 +55,7 @@ def main():
             path = directory / name
             path.parent.mkdir(parents=True, exist_ok=True)
             if not path.exists():
-                with urllib.request.urlopen(entry['url'], timeout=120) as response:
-                    path.write_bytes(response.read())
+                download(entry, path)
             verify(path, entry)
     verify_bundle(directory, args.arch)
     signatures(directory, args.arch)

@@ -52,7 +52,7 @@ readline-8.1-4.el9.x86_64.rpm	readline-0:8.1-4.el9.x86_64	readline-8.1-4.el9.src
 redhat-release-9.9-1.0.el9.x86_64.rpm	redhat-release-0:9.9-1.0.el9.x86_64	redhat-release-9.9-1.0.el9.src.rpm
 sed-4.8-10.el9.x86_64.rpm	sed-0:4.8-10.el9.x86_64	sed-4.8-10.el9.src.rpm
 setup-2.13.7-10.el9.noarch.rpm	setup-0:2.13.7-10.el9.noarch	setup-2.13.7-10.el9.src.rpm
-sqlite-libs-3.34.1-12.el9_9.x86_64.rpm	sqlite-libs-0:3.34.1-12.el9_9.x86_64	sqlite-3.34.1-12.el9_9.src.rpm
+sqlite-libs-3.34.1-13.el9_9.x86_64.rpm	sqlite-libs-0:3.34.1-13.el9_9.x86_64	sqlite-3.34.1-13.el9_9.src.rpm
 tzdata-2026f-1.el9_9.noarch.rpm	tzdata-0:2026f-1.el9_9.noarch	tzdata-2026f-1.el9_9.src.rpm
 xz-libs-5.2.5-8.el9_9.1.x86_64.rpm	xz-libs-0:5.2.5-8.el9_9.1.x86_64	xz-5.2.5-8.el9_9.1.src.rpm
 zlib-1.2.11-40.el9.x86_64.rpm	zlib-0:1.2.11-40.el9.x86_64	zlib-1.2.11-40.el9.src.rpm

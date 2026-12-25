@@ -152,3 +152,11 @@ this PR changes no GitHub settings.
 
 Repository and Sail code are Apache-2.0. UBI/RPMs and bundled dependencies retain
 their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The native CI jobs also enforce the [shipped Sail RustSec policy](docs/RUSTSEC.md):
+our-fixable findings block. Crates fixed by the hash-verified, unmodified upstream
+release lock are reported in [the upstream advisory report](docs/RUSTSEC-UPSTREAM.md)
+and [tracking issue #9](https://github.com/datopsis/sail-ubi/issues/9). Both native
+jobs block report/badge drift. No-patch and build-only/unselected findings remain visible.
+
+[![upstream advisories: 22](https://img.shields.io/badge/upstream_advisories-22-orange)](docs/RUSTSEC-UPSTREAM.md)
